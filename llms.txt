@@ -1,0 +1,33 @@
+# HolaDock Releases
+
+> HolaDock is a proprietary native Rust + Direct2D workspace dock and Floating-First companion suite for GlazeWM 3.10+ on Windows 10/11 (2.36 MB private RAM, 0.0% idle CPU).
+
+Website: https://holadock.vercel.app
+Full Website LLM Index: https://holadock.vercel.app/llms.txt
+Full Consolidated Docs: https://holadock.vercel.app/llms-full.txt
+Comparison vs Zebar: https://holadock.vercel.app/vs-zebar
+License: Personal Non-Commercial EULA (LICENSE-EULA.txt)
+
+## Summary
+- Binary Footprint: 2.36 MB private RAM, 0.0% idle CPU, ~689 KB standalone executable (`HolaDock.exe`).
+- Docking & Auto-Hide: Float anywhere or snap to any `GetMonitorInfoW` `rcWork` edge (respects vertical taskbars) with a 3px `alpha=1/255` HotStrip, 150ms slide+fade reveal, and FullscreenGuard.
+- Companion Suite (`configs/portable/`): Floating-First GlazeWM `config.yaml` (`Alt+T` opt-in tiling) + `hola-dev.ahk` / `hola-dev.exe` (dynamic `rcWork` taskbar-safe `Alt+F` zoom, OSD flyouts, Shortcut HUD).
+
+## Install Commands
+Full Portable Suite (SHA-256 verified):
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/belal-waheed/holadock-releases/main/Install.ps1))) -WithAutoHotkey
+```
+
+HolaDock.exe Only:
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/belal-waheed/holadock-releases/main/Install.ps1))) -DockOnly
+```
+
+## Public Repository Files
+- `Install.ps1`: SHA-256 verified Windows installer with timestamped GlazeWM config backup.
+- `Uninstall.ps1`: Clean uninstaller and backup restorer.
+- `LICENSE-EULA.txt`: Personal non-commercial binary license.
+- `configs/portable/glazewm/config.yaml`: Portable Floating-First GlazeWM rules.
+- `configs/portable/autohotkey/hola-dev.ahk`: Portable AutoHotkey v2 companion script.
+- `configs/portable/holadock/config.toml`: Default HolaDock theme and animation configuration.
