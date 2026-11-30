@@ -1,0 +1,32 @@
+HolaDock End-User License Agreement (Personal Non-Commercial Use Only)
+Copyright (c) 2026 Belal Waheed (Hola Systems). All Rights Reserved.
+
+1. GRANT OF PERSONAL LICENSE
+Subject to strict compliance with this Agreement, Belal Waheed ("Author")
+grants you ("User") a revocable, non-exclusive, non-transferable,
+non-sublicensable license to download and execute the unmodified precompiled
+binaries ("HolaDock.exe", "hola-dev.exe") and accompanying portable
+configuration files ("Software") solely for personal, non-commercial use on
+Windows computers owned or directly controlled by you.
+
+2. STRICT PROHIBITIONS
+You may NOT, directly or indirectly:
+- Sell, resell, rent, lease, sublicense, charge for, or commercially monetize
+  the Software or any bundle containing the Software;
+- Redistribute, re-upload, mirror, host, or repackage the Software or its
+  configs on third-party sites, package managers, or repositories;
+- Modify, rebrand, fork, reverse-engineer, decompile, disassemble, or create
+  derivative works from the Software;
+- Use the Software in any commercial, corporate, enterprise, or paid-service
+  environment without a separate written commercial license from the Author.
+
+3. RESERVATION OF RIGHTS & TRADEMARKS
+All right, title, and interest in and to HolaDock, its source code, visual
+assets, and brand name remain exclusively with the Author.
+GlazeWM is an independent project by glzr.io; HolaDock is an independent
+companion tool and is not affiliated with or endorsed by glzr.io.
+
+4. NO WARRANTY
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.

@@ -1,0 +1,297 @@
+# PROFILE: portable (HolaDock Floating-First Suite)
+# Works out of the box on any clean Windows 11 PC running GlazeWM 3.10+.
+general:
+  # Launch HolaDock automatically on GlazeWM start.
+  startup_commands:
+    - "shell-exec %LOCALAPPDATA%\\HolaDock\\HolaDock.exe"
+    # Optional: auto-start hola-dev.exe if installed alongside HolaDock
+    # - "shell-exec %LOCALAPPDATA%\\HolaDock\\hola-dev.exe"
+
+  # Close HolaDock gracefully on GlazeWM exit so no ghost tray icon remains.
+  shutdown_commands:
+    - "shell-exec %LOCALAPPDATA%\\HolaDock\\HolaDock.exe --exit"
+
+  # Ensure HolaDock is running after config reload (idempotent single-instance mutex).
+  config_reload_commands:
+    - "shell-exec %LOCALAPPDATA%\\HolaDock\\HolaDock.exe"
+
+  focus_follows_cursor: false
+  toggle_workspace_on_refocus: false
+
+  cursor_jump:
+    enabled: true
+    trigger: "monitor_focus"
+
+  # DWM Cloaking preserves Chromium/Electron GPU swapchains (<10ms workspace switching).
+  hide_method: "cloak"
+  show_all_in_taskbar: false
+
+gaps:
+  scale_with_dpi: true
+  inner_gap: "6px"
+  outer_gap:
+    top: "6px"
+    right: "6px"
+    bottom: "6px"
+    left: "6px"
+
+window_effects:
+  focused_window:
+    border:
+      enabled: false
+      color: "#cba6f7"
+    hide_title_bar:
+      enabled: false
+    corner_style:
+      enabled: false
+      style: "rounded"
+    transparency:
+      enabled: false
+      opacity: "100%"
+
+  other_windows:
+    border:
+      enabled: false
+      color: "#414559"
+    hide_title_bar:
+      enabled: false
+    corner_style:
+      enabled: false
+      style: "rounded"
+    transparency:
+      enabled: false
+      opacity: "100%"
+
+window_behavior:
+  # Pure Floating-First: every window opens in its native Windows size/position with zero forced
+  # resize loops or black GPU surfaces. Use Alt+T to tile on demand and Alt+F for taskbar-safe zoom.
+  initial_state: "floating"
+
+  state_defaults:
+    tiling:
+      centered: true
+    floating:
+      centered: false
+      shown_on_top: false
+    fullscreen:
+      maximized: false
+      # Native F11 covers the full monitor; Alt+F (in hola-dev) passes --shown-on-top=false.
+      shown_on_top: true
+
+workspaces:
+  - name: "1"
+  - name: "2"
+  - name: "3"
+  - name: "4"
+  - name: "5"
+  - name: "6"
+  - name: "7"
+  - name: "8"
+  - name: "9"
+
+window_rules:
+  # ============================================================================
+  # TIER 1: IGNORE RULES ONLY (Shell, overlays, PiP, HolaDock, games)
+  # ============================================================================
+  - commands: ["ignore"]
+    on: ["manage"]
+    run_once: true
+    match:
+      - window_class: { equals: "Shell_TrayWnd" }
+      - window_class: { equals: "Shell_SecondaryTrayWnd" }
+      - window_class: { equals: "TopLevelWindowForOverflowXamlIsland" }
+      - window_class: { equals: "NotifyIconOverflowWindow" }
+      - window_class: { regex: "(?i)^(Progman|WorkerW)$" }
+      - window_process: { equals: "HolaDock" }
+      - window_process: { equals: "glaze-dock" }
+
+      # Modern XAML, WinUI 3 & context menus
+      - window_class: { equals: "Xaml_WindowedPopupClass" }
+      - window_class: { equals: "Shell_InputSwitchTopLevelWindow" }
+      - window_class: { equals: "tooltips_class32" }
+      - window_class: { equals: "#32768" }
+      - window_class: { equals: "PopupHost" }
+      - window_class:
+          { regex: '(?i)Microsoft\.UI\.Content\.DesktopChildSiteBridge' }
+      - window_class: { equals: "vguiPopupWindow" }
+
+      # Windows core shell hosts
+      - window_class: { regex: '(?i)Windows\.UI\.Core\.CoreWindow' }
+      - window_process:
+          {
+            regex: "(?i)^(SearchHost|SearchApp|StartMenuExperienceHost|TextInputHost|ShellExperienceHost|LockApp|Widgets|WidgetService)$",
+          }
+
+      # Screen capture overlays & Game Bar
+      - window_process:
+          {
+            regex: "(?i)^(Lightshot|ScreenClippingHost|SnippingToolHost|Flameshot|ShareX|Greenshot|GameBar|GameBarFTServer|XboxGamingOverlay)$",
+          }
+      - window_title: { regex: "(?i)^(Lightshot|Select area)$" }
+
+      # Picture-in-Picture overlays
+      - window_process:
+          { regex: "(?i)^(brave|chrome|msedge|firefox|zen|vivaldi|arc|opera)$" }
+        window_title: { regex: "(?i)^picture[- ]in[- ]picture$" }
+
+      # Direct3D transient render hosts
+      - window_class: { equals: "Intermediate D3D Window" }
+
+      # GPU overlays
+      - window_process:
+          {
+            regex: "(?i)^(NVIDIA GeForce Experience|NVIDIA Share|AMD Adrenalin|RadeonSoftware)$",
+          }
+      - window_class:
+          {
+            regex: "(?i)^(CEF-OSC-WIDGET|NvContainerWindowClass|AMDHdrPreviewClass)$",
+          }
+
+      # Remote Desktop & Virtualization
+      - window_process: { regex: "(?i)^(msrdc|mstsc|vmware|VirtualBoxVM)$" }
+
+      # PowerToys overlays
+      - window_process: { equals: "PowerToys" }
+        window_class: { regex: 'HwndWrapper\[PowerToys\..*?\]' }
+      - window_process:
+          {
+            regex: '(?i)^PowerToys\.(ColorPickerUI|PowerLauncher|Awake|CropAndLock|Peek\.UI|PowerAccent|MeasureToolUI|ShortcutGuide)$',
+          }
+
+      # AutoHotkey engines, Cheat Sheet HUD & OSD flyouts
+      - window_class: { equals: "AutoHotkey" }
+      - window_class: { equals: "AutoHotkeyGUI" }
+        window_title: { regex: "(?i)Brightness OSD|Volume OSD|Shortcut HUD" }
+
+      # Windows Terminal Quake dropdown & PowerPoint Slide Show
+      - window_title: { regex: "(?i)_quake" }
+      - window_class: { equals: "screenClass" }
+
+      # Fullscreen games & anti-cheat
+      - window_process:
+          {
+            regex: "(?i)^(VALORANT|FortniteClient-Win64-Shipping|League of Legends|cs2)$",
+          }
+      - window_title: { regex: "(?i)Steam Big Picture" }
+
+      # Visual Studio updaters & installers
+      - window_process:
+          {
+            regex: "(?i)^(vs_installer|vs_installershell|vs_update|VSIXInstaller|ServiceHub)$",
+          }
+
+      # Optional: add personal game/app ignores below
+      # - window_process: { regex: "(?i)^(MyGame)$" }
+
+binding_modes:
+  - name: "resize"
+    keybindings:
+      - commands: ["resize --width -2%"]
+        bindings: ["h", "left"]
+      - commands: ["resize --width +2%"]
+        bindings: ["l", "right"]
+      - commands: ["resize --height +2%"]
+        bindings: ["k", "up"]
+      - commands: ["resize --height -2%"]
+        bindings: ["j", "down"]
+      - commands: ["wm-disable-binding-mode --name resize"]
+        bindings: ["escape", "enter"]
+
+keybindings:
+  - commands: ["focus --direction left"]
+    bindings: ["alt+h", "alt+left"]
+  - commands: ["focus --direction right"]
+    bindings: ["alt+l", "alt+right"]
+  - commands: ["focus --direction up"]
+    bindings: ["alt+k", "alt+page_up"]
+  - commands: ["focus --direction down"]
+    bindings: ["alt+j", "alt+page_down"]
+
+  - commands: ["move --direction left"]
+    bindings: ["alt+shift+h", "alt+shift+left"]
+  - commands: ["move --direction right"]
+    bindings: ["alt+shift+l", "alt+shift+right"]
+  - commands: ["move --direction up"]
+    bindings: ["alt+shift+k", "alt+shift+page_up"]
+  - commands: ["move --direction down"]
+    bindings: ["alt+shift+j", "alt+shift+page_down"]
+
+  - commands: ["resize --width -2%"]
+    bindings: ["alt+["]
+  - commands: ["resize --width +2%"]
+    bindings: ["alt+]"]
+  - commands: ["resize --height +2%"]
+    bindings: ["alt+'"]
+  - commands: ["resize --height -2%"]
+    bindings: ["alt+;"]
+  - commands: ["wm-enable-binding-mode --name resize"]
+    bindings: ["alt+r"]
+
+  - commands: ["toggle-tiling-direction"]
+    bindings: ["alt+v"]
+  - commands: ["wm-cycle-focus"]
+    bindings: ["alt+space"]
+  - commands: ["toggle-floating --centered"]
+    bindings: ["alt+shift+space"]
+  - commands: ["toggle-tiling"]
+    bindings: ["alt+t"]
+  - commands: ["toggle-minimized"]
+    bindings: ["alt+m"]
+  - commands: ["close"]
+    bindings: ["alt+`"]
+
+  - commands: ["focus --workspace 1"]
+    bindings: ["alt+1"]
+  - commands: ["focus --workspace 2"]
+    bindings: ["alt+2"]
+  - commands: ["focus --workspace 3"]
+    bindings: ["alt+3"]
+  - commands: ["focus --workspace 4"]
+    bindings: ["alt+4"]
+  - commands: ["focus --workspace 5"]
+    bindings: ["alt+5"]
+  - commands: ["focus --workspace 6"]
+    bindings: ["alt+6"]
+  - commands: ["focus --workspace 7"]
+    bindings: ["alt+7"]
+  - commands: ["focus --workspace 8"]
+    bindings: ["alt+8"]
+  - commands: ["focus --workspace 9"]
+    bindings: ["alt+9"]
+  - commands: ["focus --recent-workspace"]
+    bindings: ["alt+s"]
+
+  - commands: ["move --workspace 1", "focus --workspace 1"]
+    bindings: ["alt+shift+1"]
+  - commands: ["move --workspace 2", "focus --workspace 2"]
+    bindings: ["alt+shift+2"]
+  - commands: ["move --workspace 3", "focus --workspace 3"]
+    bindings: ["alt+shift+3"]
+  - commands: ["move --workspace 4", "focus --workspace 4"]
+    bindings: ["alt+shift+4"]
+  - commands: ["move --workspace 5", "focus --workspace 5"]
+    bindings: ["alt+shift+5"]
+  - commands: ["move --workspace 6", "focus --workspace 6"]
+    bindings: ["alt+shift+6"]
+  - commands: ["move --workspace 7", "focus --workspace 7"]
+    bindings: ["alt+shift+7"]
+  - commands: ["move --workspace 8", "focus --workspace 8"]
+    bindings: ["alt+shift+8"]
+  - commands: ["move --workspace 9", "focus --workspace 9"]
+    bindings: ["alt+shift+9"]
+
+  - commands: ["move-workspace --direction left"]
+    bindings: ["alt+shift+u"]
+  - commands: ["move-workspace --direction right"]
+    bindings: ["alt+shift+o"]
+
+  - commands: ["shell-exec wt.exe"]
+    bindings: ["alt+/"]
+  - commands: ["wm-reload-config"]
+    bindings: ["alt+shift+r"]
+  - commands: ["wm-redraw"]
+    bindings: ["alt+shift+w"]
+  - commands: ["wm-toggle-pause"]
+    bindings: ["alt+shift+p"]
+  - commands: ["wm-exit"]
+    bindings: ["alt+shift+e"]

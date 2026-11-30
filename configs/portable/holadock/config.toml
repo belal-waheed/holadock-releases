@@ -1,0 +1,29 @@
+# HolaDock Configuration (%APPDATA%\HolaDock\config.toml)
+# All fields are optional; defaults shown below match Catppuccin Mocha.
+
+ipc_url = "ws://127.0.0.1:6123"
+configured_workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+hide_grace_ms = 250
+snap_threshold_dip = 24
+edge_inset_dip = 8
+hot_strip_px = 3
+fullscreen_guard = true
+
+[animation]
+enabled = true
+reveal_ms = 150
+indicator_ms = 140
+hover_ms = 90
+
+[theme]
+surface = "#1e1e2ef0"
+border = "#45475aff"
+snap_border = "#cba6f7ff"
+slot_occupied_bg = "#313244ff"
+slot_occupied_hover = "#45475aff"
+slot_active_bg = "#cba6f7ff"
+slot_active_fg = "#11111bff"
+slot_fg = "#cdd6f4ff"
+muted_fg = "#6c7086ff"
+paused_dot = "#f9e2afff"
+disconnected_dot = "#f38ba8ff"
